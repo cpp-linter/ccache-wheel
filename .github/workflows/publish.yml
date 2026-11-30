@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/ccache-bin/${{ needs.test.outputs.version }}/
+      url: https://test.pypi.org/project/ccache-bin/${{ needs.test.outputs.versions }}/
     permissions:
       id-token: write # trusted publishing
     steps:
@@ -47,14 +47,14 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/ccache-bin/${{ needs.test.outputs.version }}/
+      url: https://pypi.org/project/ccache-bin/${{ needs.test.outputs.versions }}/
     permissions:
       contents: write # attach files to the release
       id-token: write # trusted publishing and build provenance attestations
       attestations: write
     env:
       TAG: ${{ github.event.release.tag_name }}
-      VERSION: ${{ needs.test.outputs.version }}
+      VERSION: ${{ needs.test.outputs.versions }}
     steps:
       - name: Check the release tag
         run: |
