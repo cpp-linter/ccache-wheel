@@ -1,0 +1,44 @@
+name: Automation
+
+# Everything besides the wheels themselves, from wheel-automation.yml in
+# cpp-linter/wheels: pre-commit and labels on pull requests, the release on
+# main (merging a new ccache_version.txt releases it), and every day a pull
+# request for a new ccache release, which merges itself once the tests pass.
+# See https://github.com/cpp-linter/wheels/tree/main/runbooks.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  automation:
+    permissions:
+      contents: write # release drafts and releases, update branches
+      issues: write # stale issues
+      pull-requests: write # labels, update pull requests
+    uses: cpp-linter/wheels/.github/workflows/wheel-automation.yml@main
+    with:
+      name: ccache
+      version-file: ccache_version.txt
+      latest-command: gh api repos/ccache/ccache/releases/latest --jq .tag_name
+      # The release notes link the upstream release and its source code.
+      header-command: |
+        cat <<NOTES
+        Python wheels of [ccache $UPSTREAM_VERSION](https://ccache.dev/releasenotes.html#_ccache_${UPSTREAM_VERSION//./_}), repackaged unchanged from the [signed upstream binaries](https://github.com/ccache/ccache/releases/tag/v$UPSTREAM_VERSION).
+
+        \`\`\`bash
+        pip install ccache-bin==$VERSION
+        \`\`\`
+
+        The wheels are on [PyPI](https://pypi.org/project/ccache-bin/$VERSION/) and attached below, together with the corresponding ccache source code (\`ccache-$UPSTREAM_VERSION.tar.gz\` and its \`.minisig\` signature).
+        NOTES
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

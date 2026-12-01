@@ -70,9 +70,10 @@ report problems with ccache itself [upstream](https://github.com/ccache/ccache/i
 
 ## Contributing
 
-See the [contributing guide](https://github.com/cpp-linter/ccache-wheel/blob/main/CONTRIBUTING.md)
-and [open an issue](https://github.com/cpp-linter/ccache-wheel/issues) for packaging bugs and
-feature requests.
+[Open an issue](https://github.com/cpp-linter/ccache-wheel/issues) for packaging bugs and feature
+requests. The [contributing guide](https://github.com/cpp-linter/.github/blob/main/CONTRIBUTING.md)
+covers setup and code style, and the [wheel runbooks](https://github.com/cpp-linter/wheels/tree/main/runbooks)
+how the wheels are built and released: a bot releases every new ccache version on its own.
 
 ## License
 
