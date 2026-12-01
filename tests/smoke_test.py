@@ -4,6 +4,11 @@ Run it with the Python of the environment the wheel was installed into:
 
     python tests/smoke_test.py --version 4.14.2 [--compiler cc]
 
+or, for an installation outside an environment such as `uv tool install` or
+`pip install --user`, with the directory the command was installed into:
+
+    python tests/smoke_test.py --version 4.14.2 --bin ~/.local/bin
+
 It checks that `ccache` on PATH is the binary from this environment, that it
 reports the expected version, and that compiling the same file twice gives
 one cache miss and then one cache hit.
@@ -48,9 +53,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True, help="wheel or ccache version")
     parser.add_argument("--compiler", default="cl" if WINDOWS else "cc")
+    parser.add_argument("--bin", help="the directory the command was installed into")
     args = parser.parse_args()
 
-    scripts = Path(sysconfig.get_path("scripts"))
+    scripts = Path(args.bin or sysconfig.get_path("scripts"))
     expected = scripts / ("ccache.exe" if WINDOWS else "ccache")
     found = shutil.which("ccache", path=str(scripts) + os.pathsep + os.environ["PATH"])
     if (
@@ -68,7 +74,7 @@ def main() -> int:
     if first_line != f"ccache version {expected_version}":
         raise SystemExit(f"expected ccache {expected_version}, got {first_line!r}")
 
-    if not WINDOWS:
+    if not WINDOWS and not args.bin:
         man = Path(sysconfig.get_path("data")) / "share" / "man" / "man1" / "ccache.1"
         if not man.is_file():
             raise SystemExit(f"man page missing: {man}")
