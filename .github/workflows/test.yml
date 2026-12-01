@@ -2,7 +2,7 @@ name: Test
 
 # Build the wheels from the upstream ccache binaries, then install and test
 # them on every supported platform. The steps are shared with the other
-# binary wheel repositories in cpp-linter/.github; this file only says what is
+# wheel repositories in cpp-linter/wheels; this file only says what is
 # specific to ccache. publish.yml calls this workflow before it uploads
 # anything.
 
@@ -24,7 +24,7 @@ jobs:
   wheels:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@main
+    uses: cpp-linter/wheels/.github/workflows/binary-wheels.yml@main
     with:
       package: ccache-bin
       version-file: ccache_version.txt

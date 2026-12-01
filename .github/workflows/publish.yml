@@ -1,9 +1,11 @@
 name: Upload Python Package
 
-# Publishing the GitHub release drafted by Release Drafter uploads the wheels
-# to PyPI. Running this workflow by hand on main uploads them to TestPyPI.
-# Both run the full test workflow first. Only the uploads are here: PyPI
-# trusted publishing does not work from inside a shared workflow.
+# Publishing the GitHub release of a version uploads its wheels to PyPI. The
+# cpp-linter-publisher App publishes it when a new ccache_version.txt reaches
+# main (automation.yml); without the App, publish the release draft by hand.
+# Running this workflow by hand on main uploads the wheels to TestPyPI. Both
+# run the full test workflow first. Only the uploads are here: PyPI trusted
+# publishing does not work from inside a shared workflow.
 
 on:
   release:
@@ -25,7 +27,7 @@ jobs:
       contents: write # attach the files to the release
       id-token: write # build provenance attestations
       attestations: write
-    uses: cpp-linter/.github/.github/workflows/wheel-release.yml@main
+    uses: cpp-linter/wheels/.github/workflows/wheel-release.yml@main
     with:
       version: ${{ needs.test.outputs.versions }}
       # The ccache source code goes into the release next to the wheels.
