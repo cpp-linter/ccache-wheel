@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write # push the branch
       pull-requests: write # open the pull request
-    uses: cpp-linter/.github/.github/workflows/monitor-upstream.yml@claude/project-thread-9eq513
+    uses: cpp-linter/.github/.github/workflows/monitor-upstream.yml@main
     with:
       name: ccache
       version-file: ccache_version.txt
