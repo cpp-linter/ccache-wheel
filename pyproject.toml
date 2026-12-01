@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27", "cryptography>=42"]
+requires = ["hatchling>=1.27", "hatch-prebuilt[minisign]>=0.1,<1"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,15 +34,13 @@ Source = "https://github.com/cpp-linter/ccache-wheel"
 Issues = "https://github.com/cpp-linter/ccache-wheel/issues"
 
 [dependency-groups]
-build = ["build", "cryptography>=42"]
+build = ["build", "hatch-prebuilt[minisign]>=0.1,<1"]
 dev = [{ include-group = "build" }, "pre-commit"]
 
-[tool.hatch.version]
-path = "ccache_version.txt"
-pattern = "(?P<version>.+)"
-
-# hatch_build.py downloads and verifies the upstream ccache files (metadata
-# hook), then puts the binary and its man page into the wheel (build hook).
+# hatch_build.py (with hatch-prebuilt) sets the version from
+# ccache_version.txt, downloads and verifies the upstream ccache files
+# (metadata hook), then puts the binary and its man page into the wheel
+# (build hook).
 [tool.hatch.metadata.hooks.custom]
 
 [tool.hatch.build.targets.wheel]
